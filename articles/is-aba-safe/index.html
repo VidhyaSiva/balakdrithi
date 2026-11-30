@@ -99,6 +99,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .engage hr{border:none;border-top:1px solid var(--line);margin:16px 0}
 .engage p{margin:0 0 10px;color:#4a4034;font-size:.98rem}
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TLG94XXYGS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TLG94XXYGS');
+  // Count the actions that matter: WhatsApp, phone and enquiry-link clicks.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]'); if(!a) return;
+    var h = a.getAttribute('href') || '';
+    if(h.indexOf('wa.me/') > -1) gtag('event', 'whatsapp_click', {link_url: h.split('?')[0]});
+    else if(h.indexOf('tel:') === 0) gtag('event', 'phone_click');
+    else if(h.indexOf('app.balakdrithi.com/enquire') > -1) gtag('event', 'enquire_click');
+  });
+</script>
 </head>
 <body>
 <header class="top"><div class="bar">

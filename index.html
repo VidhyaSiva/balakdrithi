@@ -433,6 +433,22 @@ footer a{opacity:0.85;} footer a:hover{opacity:1;}
 .launch-box strong{display:block;color:var(--gold-soft);font-size:1.15rem;margin-bottom:2px}
 .launch-box span{font-size:.95rem;opacity:.92}
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TLG94XXYGS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TLG94XXYGS');
+  // Count the actions that matter: WhatsApp, phone and enquiry-link clicks.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]'); if(!a) return;
+    var h = a.getAttribute('href') || '';
+    if(h.indexOf('wa.me/') > -1) gtag('event', 'whatsapp_click', {link_url: h.split('?')[0]});
+    else if(h.indexOf('tel:') === 0) gtag('event', 'phone_click');
+    else if(h.indexOf('app.balakdrithi.com/enquire') > -1) gtag('event', 'enquire_click');
+  });
+</script>
 </head>
 <body>
 
@@ -1063,6 +1079,7 @@ source: 'website'
 }).then(function(r){ return r.json().catch(function(){ return {ok:false}; }); })
 .then(function(data){
 if(data && data.ok){
+if(window.gtag) gtag('event', 'generate_lead', {form: 'website_enquiry', interest: interest});
 form.reset();
 status.textContent = 'Thank you! We have your enquiry. Our admissions staff will WhatsApp or call you within two business days, and send you a private link to share your child\'s details and documents. ';
 var wa = document.createElement('a');

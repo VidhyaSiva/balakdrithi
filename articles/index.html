@@ -79,6 +79,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .next em{display:inline-block;margin-top:6px;font-style:normal;font-weight:600;color:var(--teal)}
 @media(max-width:560px){.next{grid-template-columns:1fr}}
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TLG94XXYGS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TLG94XXYGS');
+  // Count the actions that matter: WhatsApp, phone and enquiry-link clicks.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]'); if(!a) return;
+    var h = a.getAttribute('href') || '';
+    if(h.indexOf('wa.me/') > -1) gtag('event', 'whatsapp_click', {link_url: h.split('?')[0]});
+    else if(h.indexOf('tel:') === 0) gtag('event', 'phone_click');
+    else if(h.indexOf('app.balakdrithi.com/enquire') > -1) gtag('event', 'enquire_click');
+  });
+</script>
 </head>
 <body>
 <header class="top"><div class="bar">

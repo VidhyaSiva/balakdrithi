@@ -91,6 +91,22 @@ table.cmp td:first-child{font-weight:600;color:var(--teal-deep);width:28%}
 .works li{counter-increment:w;position:relative;padding-left:44px;margin-bottom:14px}
 .works li:before{content:counter(w);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center}
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TLG94XXYGS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TLG94XXYGS');
+  // Count the actions that matter: WhatsApp, phone and enquiry-link clicks.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]'); if(!a) return;
+    var h = a.getAttribute('href') || '';
+    if(h.indexOf('wa.me/') > -1) gtag('event', 'whatsapp_click', {link_url: h.split('?')[0]});
+    else if(h.indexOf('tel:') === 0) gtag('event', 'phone_click');
+    else if(h.indexOf('app.balakdrithi.com/enquire') > -1) gtag('event', 'enquire_click');
+  });
+</script>
 </head>
 <body>
 <header class="top"><div class="bar">

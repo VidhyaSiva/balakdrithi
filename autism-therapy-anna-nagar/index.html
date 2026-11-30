@@ -82,6 +82,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(max-width:560px){.next{grid-template-columns:1fr}}
 nav.top a.cta,.nowrap{white-space:nowrap}@media(max-width:640px){.logo img{height:40px}.logo small{display:none}}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}.facts div{background:var(--sand-deep);border-radius:12px;padding:14px}.facts strong{display:block;font-family:'Frank Ruhl Libre',serif;font-size:1.35rem;color:var(--teal-deep)}.facts span{font-size:.9rem;color:#4a4034}</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TLG94XXYGS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TLG94XXYGS');
+  // Count the actions that matter: WhatsApp, phone and enquiry-link clicks.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]'); if(!a) return;
+    var h = a.getAttribute('href') || '';
+    if(h.indexOf('wa.me/') > -1) gtag('event', 'whatsapp_click', {link_url: h.split('?')[0]});
+    else if(h.indexOf('tel:') === 0) gtag('event', 'phone_click');
+    else if(h.indexOf('app.balakdrithi.com/enquire') > -1) gtag('event', 'enquire_click');
+  });
+</script>
 </head>
 <body>
 <header class="top"><div class="bar">
