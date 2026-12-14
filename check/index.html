@@ -137,6 +137,15 @@ fieldset.cat .hint{font-size:.88rem;color:#6b6157;margin:-2px 0 10px}
 .acts a{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;padding:12px 20px;border-radius:999px;text-decoration:none}
 .acts a.alt{background:#fff}
 .small{font-size:.85rem;color:#6b6157;margin-top:22px}
+.cb{background:#fff;color:var(--ink);border-radius:14px;padding:18px;margin-top:18px}
+.cb h3{font-size:1.2rem;margin:0 0 4px}
+.cb p{color:#4a4034!important;font-size:.92rem;margin:0 0 10px}
+.cb input[type=text],.cb input[type=tel],.cb input[type=email]{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:500 1rem 'Work Sans',sans-serif;margin:0 0 10px}
+.cb .cons{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;line-height:1.4;margin:4px 0 12px;color:#4a4034}
+.cb .cons input{margin-top:3px;width:18px;height:18px;flex-shrink:0}
+.cb button{width:100%;background:var(--teal-deep);color:#fff;border:none;border-radius:999px;padding:13px;font:600 1rem 'Work Sans',sans-serif;cursor:pointer}
+.cb button:disabled{opacity:.6}
+.cb .msg{font-weight:600;margin-top:10px;font-size:.95rem}
 @media(max-width:520px){.q{flex-direction:column;align-items:flex-start}.bar{grid-template-columns:110px 1fr 40px}}
 </style>
 </head>
@@ -226,10 +235,41 @@ document.getElementById('go').addEventListener('click',function(){
  var r=document.getElementById('result');
  r.innerHTML='<h2>'+head+'</h2><p>'+body+'</p><div class="bars">'+bars+'</div><p>Areas in orange have 2 or more signs.</p>'+
   '<div class="acts"><a href="https://wa.me/919566208431?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">WhatsApp us your result</a><a class="alt" href="tel:+919150777355">Call +91 91507 77355</a></div>'+
-  '<p style="margin-top:14px;font-size:.9rem">Free 15-minute call, no diagnosis needed. You can also show this result to your paediatrician.</p>';
+  '<p style="margin-top:14px;font-size:.9rem">Free 15-minute call, no diagnosis needed. You can also show this result to your paediatrician.</p>'+
+  '<form class="cb" id="cb" onsubmit="return false"><h3>Want us to call you about this result?</h3><p>We will call or WhatsApp you within 1 working day.</p>'+
+  '<input type="text" id="cbName" placeholder="Your name" autocomplete="name" maxlength="120">'+
+  '<input type="tel" id="cbPhone" placeholder="Mobile (WhatsApp)" autocomplete="tel" maxlength="20">'+
+  '<input type="email" id="cbEmail" placeholder="Email (optional)" autocomplete="email" maxlength="120">'+
+  '<label class="cons"><input type="checkbox" id="cbOk"><span>I agree that Balak Drithi Academy can save my answers and contact details and contact me about my child\'s development. I can ask for them to be deleted at any time by writing to hello@balakdrithi.com.</span></label>'+
+  '<button type="button" id="cbGo">Send to Balak Drithi</button><div class="msg" id="cbMsg" aria-live="polite"></div></form>';
+ window._dc={level:level,head:head,tot:tot,per:per,age:ageTxt,lost:lost};
+ document.getElementById('cbGo').addEventListener('click',sendCb);
  r.style.display='block';r.scrollIntoView({behavior:'smooth'});
  if(window.gtag)gtag('event','dev_check_complete',{level:level});
 });
+function sendCb(){
+ var m=document.getElementById('cbMsg'),btn=document.getElementById('cbGo');
+ var name=document.getElementById('cbName').value.trim(),phone=document.getElementById('cbPhone').value.trim(),email=document.getElementById('cbEmail').value.trim();
+ if(name.length<2){m.textContent='Please enter your name.';return;}
+ if(phone.replace(/[^0-9]/g,'').length<10){m.textContent='Please enter your mobile number.';return;}
+ if(!document.getElementById('cbOk').checked){m.textContent='Please tick the box so we can save your details.';return;}
+ var d=window._dc, yes=[];
+ CATS.forEach(function(c,ci){c[2].forEach(function(q,qi){if(val('q'+ci+'_'+qi)==='1')yes.push(c[0]+': '+q);});});
+ var who=d.level==='many'?'Krithiga to call':'Padma to call';
+ var msg='['+who+'] Development check result: '+d.head.split(':')[0]+' ('+d.tot+' of 24). Child age: '+d.age+'.'+(d.lost?' LOST SKILLS reported.':'')+
+  '\nBy area: '+CATS.map(function(c,i){return c[0]+' '+d.per[i]+'/4';}).join(', ')+'.\nYes answers:\n- '+(yes.length?yes.join('\n- '):'none');
+ var concerns=CATS.filter(function(c,i){return d.per[i]>=2;}).map(function(c){return c[0];});
+ btn.disabled=true;m.textContent='Sending…';
+ fetch('https://vqjbmtntjbcecafndjyy.supabase.co/rest/v1/rpc/submit_enquiry',{method:'POST',
+  headers:{'Content-Type':'application/json','apikey':'sb_publishable_nt8vA7GbTLrRokQ_hFUDXQ__USYb_7r'},
+  body:JSON.stringify({p_type:'enrolment',p_parent_name:name,p_phone:phone,p_email:email||null,p_child_first_name:null,p_child_dob:null,p_area:null,p_home_language:null,
+   p_concerns:concerns,p_diagnosis:null,p_referral_type:null,p_referral_org:null,p_referral_person:null,p_referral_detail:null,
+   p_message:msg.slice(0,1990),p_source:'dev_check',p_consent:true,p_consent_version:'dev-check-v1'})})
+ .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+ .then(function(x){ if(x.ok){document.getElementById('cb').innerHTML='<h3>Thank you, '+name.replace(/[<>&]/g,'')+'!</h3><p>We have your result. Someone from our team will call or WhatsApp you within 1 working day.</p>';if(window.gtag)gtag('event','dev_check_callback',{level:d.level});}
+  else{btn.disabled=false;m.textContent=(x.j&&x.j.message)?x.j.message:'Sorry, that did not go through. Please WhatsApp us instead.';}})
+ .catch(function(){btn.disabled=false;m.textContent='Sorry, that did not go through. Please WhatsApp us instead.';});
+}
 </script>
 </body>
 </html>
